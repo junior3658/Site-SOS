@@ -9,14 +9,7 @@
   <script>tailwind.config={theme:{extend:{colors:{sos:{red:'#e32636',dark:'#101114',ink:'#181a20}},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    *{scroll-behavior:smooth} body{font-family:'DM Sans',sans-serif;background:#f8f8f8;color:#17181c} h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
-    .hero-grid{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px}
-    .pulse{box-shadow:0 0 0 0 rgba(227,38,54,.65);animation:pulse 2.4s infinite}@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(227,38,54,0)}100%{box-shadow:0 0 0 0 rgba(227,38,54,0)}}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-    .card-hover{transition:transform .25s ease,box-shadow .25s ease}.card-hover:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(15,15,20,.10)}
-    .mobile-menu{display:none}.mobile-menu.open{display:flex}
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="fixed z-50 top-0 left-0 right-0 bg-white/90 backdrop-blur-xl border-b border-black/5">
@@ -63,12 +56,6 @@
 <section id="contact" class="py-20 bg-white"><div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-2 gap-10"><div class="reveal"><p class="text-sos-red uppercase tracking-[.2em] text-xs font-bold">Contact</p><h2 class="text-4xl font-bold mt-5">Parlons de <span class="text-sos-red">SOS-CONNECT.</span></h2><p class="text-gray-500 mt-5 text-lg">Vous souhaitez contribuer, collaborer ou en savoir plus sur le projet ? Nous sommes ouverts aux échanges.</p></div><div class="reveal bg-gray-50 border border-gray-100 rounded-3xl p-8"><p class="text-sm text-gray-500">Pour les partenariats, les collaborations ou les renseignements sur le projet, contactez l'équipe SOS-CONNECT via ses canaux officiels dès qu'ils seront publiés.</p><div class="mt-6 rounded-2xl bg-white border p-5"><p class="font-bold">UN CLIC, ON ACCOURT.</p><p class="text-sos-red mt-1">Ensemble, rapprochons l'assistance.</p></div></div></div></section>
 </main>
 <footer class="bg-[#101114] text-white py-10"><div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row justify-between gap-6"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-sos-red flex items-center justify-center font-bold">SOS</span><span class="brand font-bold">SOS-CONNECT</span></div><p class="text-gray-500 text-sm">© <span id="year"></span> SOS-CONNECT.CD. Tous droits réservés.</p><p class="text-gray-400 text-sm font-semibold">UN CLIC, ON ACCOURT.</p></div><div class="max-w-7xl mx-auto px-5 lg:px-8 mt-5 text-xs text-gray-600">Cette vitrine présente le concept. Elle ne remplace pas les numéros d'urgence officiels et ne déclenche aucune intervention.</div></footer>
-<script>
- document.getElementById('year').textContent=new Date().getFullYear();
- document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
- document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
- document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open')));
-</script>
+<script src="script.js"></script>
 </body>
 </html>
